@@ -9,7 +9,7 @@ from langchain_google_genai import GoogleGenerativeAIEmbeddings, ChatGoogleGener
 from langchain_community.vectorstores import FAISS
 
 # ---------------------------------------------------------------------------
-# 1. Page Configuration & Custom Theme CSS (Midnight Slate + Indigo-Cyan)
+# 1. Page Configuration & Locked Dark Theme CSS (Midnight Slate + Indigo-Cyan)
 # ---------------------------------------------------------------------------
 st.set_page_config(
     page_title="DocuMind AI | Document Intelligence",
@@ -28,23 +28,27 @@ st.markdown(
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
+    :root {
+        color-scheme: dark;
+    }
+
     html, body, [class*="css"] {
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        color: #F8FAFC;
     }
 
     /* Main App Canvas */
     .stApp {
-        /* Make top Streamlit header transparent */
-        header[data-testid="stHeader"] {
-        background: transparent !important;
-        }
+        background: radial-gradient(circle at 15% 10%, #162038 0%, #0B1120 45%, #070B14 100%) !important;
+        color: #F8FAFC !important;
+    }
 
-        /* Optional: Hide the Deploy button for a cleaner production look */
-        .stAppDeployButton {
+    /* Transparent Top Header & Hide Deploy Button */
+    header[data-testid="stHeader"] {
+        background: transparent !important;
+    }
+    .stAppDeployButton {
         display: none !important;
-        }
-        background: radial-gradient(circle at 15% 10%, #162038 0%, #0B1120 45%, #070B14 100%);
-        color: #F8FAFC;
     }
 
     .block-container {
@@ -55,15 +59,56 @@ st.markdown(
 
     /* Sidebar Glass Styling */
     section[data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #0F172A 0%, #090E1A 100%);
-        border-right: 1px solid rgba(99, 102, 241, 0.22);
+        background: linear-gradient(180deg, #0F172A 0%, #090E1A 100%) !important;
+        border-right: 1px solid rgba(99, 102, 241, 0.25);
+    }
+    section[data-testid="stSidebar"] * {
+        color: #E2E8F0;
+    }
+
+    /* Force Dark Styling on Native Widgets (Prevents Light Mode Bleed) */
+    div[data-testid="stFileUploader"] section {
+        background: rgba(15, 23, 42, 0.85) !important;
+        border: 1.5px dashed rgba(99, 102, 241, 0.45) !important;
+        border-radius: 14px !important;
+        color: #E2E8F0 !important;
+    }
+    div[data-testid="stFileUploader"] section small,
+    div[data-testid="stFileUploader"] section span,
+    div[data-testid="stFileUploader"] label,
+    div[data-testid="stRadio"] label,
+    div[data-testid="stSelectbox"] label,
+    div[data-testid="stSlider"] label,
+    div[data-testid="stNumberInput"] label,
+    div[data-testid="stTextInput"] label {
+        color: #E2E8F0 !important;
+    }
+
+    div[data-baseweb="select"] > div,
+    div[data-baseweb="input"] > div {
+        background-color: #0F172A !important;
+        border-color: rgba(99, 102, 241, 0.35) !important;
+        color: #F8FAFC !important;
+    }
+
+    /* Bottom Chat Input Bar */
+    div[data-testid="stBottom"] > div {
+        background: linear-gradient(180deg, rgba(11, 17, 32, 0) 0%, #0B1120 35%) !important;
+    }
+    div[data-testid="stChatInput"] {
+        background-color: #0F172A !important;
+        border: 1px solid rgba(99, 102, 241, 0.4) !important;
+        border-radius: 14px !important;
+    }
+    div[data-testid="stChatInput"] textarea {
+        color: #F8FAFC !important;
     }
 
     /* Hero Header Banner */
     .hero-card {
-        background: linear-gradient(135deg, rgba(30, 41, 59, 0.85) 0%, rgba(15, 23, 42, 0.92) 100%);
-        border: 1px solid rgba(99, 102, 241, 0.35);
-        box-shadow: 0 12px 32px rgba(2, 6, 23, 0.55);
+        background: linear-gradient(135deg, rgba(30, 41, 59, 0.88) 0%, rgba(15, 23, 42, 0.95) 100%);
+        border: 1px solid rgba(99, 102, 241, 0.38);
+        box-shadow: 0 12px 32px rgba(2, 6, 23, 0.6);
         border-radius: 16px;
         padding: 1.5rem 1.8rem;
         margin-bottom: 1.25rem;
@@ -77,8 +122,8 @@ st.markdown(
         letter-spacing: 0.06em;
         text-transform: uppercase;
         color: #38BDF8;
-        background: rgba(56, 189, 248, 0.12);
-        border: 1px solid rgba(56, 189, 248, 0.3);
+        background: rgba(56, 189, 248, 0.14);
+        border: 1px solid rgba(56, 189, 248, 0.35);
         padding: 0.22rem 0.65rem;
         border-radius: 999px;
         margin-bottom: 0.55rem;
@@ -101,13 +146,13 @@ st.markdown(
 
     /* Custom KPI Stat Cards */
     .stat-card {
-        background: rgba(30, 41, 59, 0.65);
-        border: 1px solid rgba(148, 163, 184, 0.18);
+        background: rgba(30, 41, 59, 0.72);
+        border: 1px solid rgba(148, 163, 184, 0.2);
         border-top: 3px solid #6366F1;
         border-radius: 12px;
         padding: 0.85rem 1rem;
         text-align: left;
-        box-shadow: 0 4px 16px rgba(2, 6, 23, 0.35);
+        box-shadow: 0 4px 16px rgba(2, 6, 23, 0.4);
     }
     .stat-card.cyan { border-top-color: #06B6D4; }
     .stat-card.violet { border-top-color: #8B5CF6; }
@@ -132,8 +177,8 @@ st.markdown(
 
     /* Onboarding Step Cards */
     .step-card {
-        background: rgba(30, 41, 59, 0.55);
-        border: 1px solid rgba(99, 102, 241, 0.25);
+        background: rgba(30, 41, 59, 0.62);
+        border: 1px solid rgba(99, 102, 241, 0.28);
         border-radius: 14px;
         padding: 1.15rem 1.25rem;
         height: 100%;
@@ -178,30 +223,32 @@ st.markdown(
         border: 1px solid rgba(16, 185, 129, 0.35);
     }
 
-    /* Quick Prompt Buttons */
-    div.stButton > button {
-        background: rgba(30, 41, 59, 0.82);
-        color: #E2E8F0;
-        border: 1px solid rgba(99, 102, 241, 0.35);
-        border-radius: 10px;
-        font-weight: 500;
-        font-size: 0.86rem;
-        padding: 0.52rem 0.75rem;
-        transition: all 0.2s ease;
+    /* Quick Prompt & Action Buttons */
+    div.stButton > button,
+    div.stDownloadButton > button {
+        background: rgba(30, 41, 59, 0.88) !important;
+        color: #E2E8F0 !important;
+        border: 1px solid rgba(99, 102, 241, 0.38) !important;
+        border-radius: 10px !important;
+        font-weight: 500 !important;
+        font-size: 0.86rem !important;
+        padding: 0.52rem 0.75rem !important;
+        transition: all 0.2s ease !important;
     }
-    div.stButton > button:hover {
-        background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(6, 182, 212, 0.24));
-        border-color: #38BDF8;
-        color: #FFFFFF;
+    div.stButton > button:hover,
+    div.stDownloadButton > button:hover {
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.32), rgba(6, 182, 212, 0.28)) !important;
+        border-color: #38BDF8 !important;
+        color: #FFFFFF !important;
         transform: translateY(-1px);
     }
 
     /* Citation Pill inside Expander */
     .source-badge {
         display: inline-block;
-        background: rgba(99, 102, 241, 0.18);
+        background: rgba(99, 102, 241, 0.2);
         color: #A5B4FC;
-        border: 1px solid rgba(99, 102, 241, 0.4);
+        border: 1px solid rgba(99, 102, 241, 0.42);
         border-radius: 6px;
         padding: 0.15rem 0.55rem;
         font-size: 0.78rem;
@@ -211,11 +258,22 @@ st.markdown(
 
     /* Chat Message Containers */
     div[data-testid="stChatMessage"] {
-        background: rgba(30, 41, 59, 0.52);
-        border: 1px solid rgba(148, 163, 184, 0.14);
-        border-radius: 14px;
-        padding: 0.85rem 1.1rem;
-        margin-bottom: 0.75rem;
+        background: rgba(30, 41, 59, 0.58) !important;
+        border: 1px solid rgba(148, 163, 184, 0.16) !important;
+        border-radius: 14px !important;
+        padding: 0.85rem 1.1rem !important;
+        margin-bottom: 0.75rem !important;
+        color: #F8FAFC !important;
+    }
+
+    /* Expander Styling */
+    details {
+        background: rgba(15, 23, 42, 0.65) !important;
+        border: 1px solid rgba(99, 102, 241, 0.25) !important;
+        border-radius: 10px !important;
+    }
+    details summary {
+        color: #E2E8F0 !important;
     }
     </style>
     """,
