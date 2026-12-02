@@ -544,7 +544,7 @@ with st.sidebar:
             )
 
     st.markdown("<div style='height: 14px'></div>", unsafe_allow_html=True)
-    st.caption("Crafted with ❤️ by [JEFFRIN I](https://jeffrin.com)")
+    st.caption("Crafted with ❤️ by [JEFFRIN I](https://jeffrin-portfolio-dev.vercel.app/)")
 
 
 # ---------------------------------------------------------------------------
