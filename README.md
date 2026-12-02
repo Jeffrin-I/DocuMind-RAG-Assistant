@@ -8,8 +8,8 @@ Designed for high-precision document intelligence, DocuMind enables users to upl
 
 ## 🚀 Live Demo & Repository
 
+* **Live Web App:** [documind-ai-rag-assistant.streamlit.app](https://documind-ai-rag-assistant.streamlit.app)
 * **GitHub Repository:** [github.com/Jeffrin-I/DocuMind-RAG-Assistant](https://github.com/Jeffrin-I/DocuMind-RAG-Assistant)
-* **Live Web App:** `https://documind-rag-assistant.streamlit.app` *(Update with your Streamlit Cloud URL after deployment)*
 
 ---
 
@@ -21,7 +21,7 @@ Designed for high-precision document intelligence, DocuMind enables users to upl
 
 ### 2. Grounded Inference & Hallucination Guardrails
 * **Strict Context Enforcement:** Prompts `gemini-3.5-flash-lite` to answer strictly from retrieved top-K semantic passages and explicitly decline when information is absent from the source documents.
-* **Verifiable Source Citations:** Displays inline citations (`[Source 1, Page 2]`) paired with an interactive **Verify Sources** drawer showing original text excerpts and L2 similarity confidence scores.
+* **Verifiable Source Citations:** Displays inline citations (`[Source 1, Page 2]`) paired with an interactive **Verify Sources** drawer showing original text excerpts and similarity confidence percentages.
 
 ### 3. Production Resilience & Model Fallback Chain
 * **Automatic Model Failover:** Prioritizes `gemini-3.5-flash-lite` for ultra-low-latency streaming and automatically falls back across `gemini-3.5-flash` and `gemini-2.5-flash-lite` if an endpoint is throttled or unavailable.
@@ -70,7 +70,7 @@ Designed for high-precision document intelligence, DocuMind enables users to upl
 
 | Layer | Technology | Purpose |
 | :--- | :--- | :--- |
-| **Frontend & UI** | Streamlit + Custom CSS | Responsive Midnight Slate & Indigo-Cyan dashboard, KPI cards, and streaming chat UI |
+| **Frontend & UI** | Streamlit + Custom CSS | Locked Midnight Slate & Indigo-Cyan dark dashboard, KPI cards, and streaming chat UI |
 | **LLM & Embeddings** | Google Gemini API (`langchain-google-genai`) | `gemini-embedding-001` for dense vector representations; `gemini-3.5-flash-lite` for grounded generation |
 | **RAG Orchestration** | LangChain (`langchain-core`, `langchain-community`, `langchain-text-splitters`) | Document schema management, recursive text splitting, and prompt orchestration |
 | **Vector Database** | FAISS (`faiss-cpu`) | High-speed local similarity search and persistent vector index storage |
@@ -82,6 +82,11 @@ Designed for high-precision document intelligence, DocuMind enables users to upl
 ## 📂 Project Structure
 
     DocuMind-RAG-Assistant/
+    ├── .github/
+    │   └── workflows/
+    │       └── keep_alive.yml # Scheduled keep-alive ping for Streamlit Cloud
+    ├── .streamlit/
+    │   └── config.toml        # Enforces Midnight Slate dark theme across all browsers
     ├── app.py                 # Main Streamlit RAG application, UI styling, and Gemini streaming engine
     ├── requirements.txt       # Python dependencies for local and Streamlit Cloud environments
     ├── .gitignore             # Excludes .env, .venv/, .faiss_indexes/, and __pycache__/
@@ -146,5 +151,5 @@ Designed for high-precision document intelligence, DocuMind enables users to upl
 ## 👨‍💻 Author
 
 **Jeffrin I** — AI & ML Engineer  
-* Portfolio & Web: [jeffrin.com](https://jeffrin-portfolio-dev.vercel.app/)  
+* Portfolio & Web: [jeffrin.com](https://jeffrin.com)  
 * GitHub: [@Jeffrin-I](https://github.com/Jeffrin-I)
